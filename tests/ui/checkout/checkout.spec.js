@@ -25,8 +25,9 @@ test.describe('Checkout', () => {
     await expect(checkoutCompletePage.header).toHaveText('Thank you for your order!');
   });
 
-  test('cancel returns to inventory', async ({ checkoutPage, page }) => {
-    await checkoutPage.cancel();
-    await expect(page).toHaveURL(/inventory\.html/);
-  });
+  test('cancel returns to cart', async ({ checkoutPage, page }) => {
+  await checkoutPage.cancel();
+await expect(page).toHaveURL('https://www.saucedemo.com/cart.html');
+
+});
 });
