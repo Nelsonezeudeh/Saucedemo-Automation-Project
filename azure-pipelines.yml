@@ -1,0 +1,11 @@
+trigger:
+  branches:
+    include:
+      - feature/cucumber-bdd
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: echo "Azure DevOps pipeline is working"
+    displayName: 'Check pipeline'
