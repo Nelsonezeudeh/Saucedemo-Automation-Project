@@ -1,0 +1,25 @@
+trigger:
+  branches:
+    include:
+      - feature/cucumber-bdd
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    displayName: 'Install Node.js 26'
+    inputs:
+      versionSpec: '26.x'
+
+  - script: npm ci
+    displayName: 'Install project dependencies'
+
+  - script: npx playwright install --with-deps chrome
+    displayName: 'Install Playwright Chrome'
+
+  - script: npm run test:bdd
+    displayName: 'Run Cucumber BDD tests'
+
+  - script: npm test
+    displayName: 'Run Playwright tests'
