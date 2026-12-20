@@ -17,6 +17,9 @@ steps:
 
   - script: npx playwright install --with-deps chrome
     displayName: 'Install Playwright Chrome'
+  
+  - script: npx playwright install ffmpeg
+    displayName: 'Install Playwright FFmpeg'
 
   - script: npm run test:bdd
     displayName: 'Run Cucumber BDD tests'
