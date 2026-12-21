@@ -13,7 +13,7 @@ const { CheckoutCompletePage } = require('../../src/pages/checkout-complete.page
 
 
 
-Before(async function () {
+Before({ timeout: 30000 }, async function () {
   this.browser = await chromium.launch({
     channel: 'chrome',
     headless: true
