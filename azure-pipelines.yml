@@ -1,3 +1,4 @@
+
 trigger:
   branches:
     include:
@@ -17,7 +18,7 @@ steps:
 
   - script: npx playwright install --with-deps chrome
     displayName: 'Install Playwright Chrome'
-  
+
   - script: npx playwright install ffmpeg
     displayName: 'Install Playwright FFmpeg'
 
@@ -26,3 +27,20 @@ steps:
 
   - script: npm test
     displayName: 'Run Playwright tests'
+
+  - task: PublishTestResults@2
+    displayName: 'Publish Playwright test results'
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: 'test-results/junit.xml'
+      failTaskOnFailedTests: true
+      testRunTitle: 'Playwright UI Tests'
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publish Playwright HTML report'
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: 'playwright-report'
+      artifact: 'playwright-html-report'
+      publishLocation: 'pipeline'
