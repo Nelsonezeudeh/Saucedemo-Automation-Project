@@ -9,7 +9,7 @@ test.describe('Inventory', () => {
 
   test('shows six products @smoke', async ({ inventoryPage }) => {
     await expect(inventoryPage.title).toHaveText('Products');
-    await expect(inventoryPage.items).toHaveCount(7);
+    await expect(inventoryPage.items).toHaveCount(6);
   });
 
   test('sorts products by price low to high', async ({ inventoryPage }) => {
