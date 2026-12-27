@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -6,9 +7,9 @@ pipeline {
     }
 
     environment {
-    CI = 'true'
-    PATH = "/usr/local/bin:${env.PATH}"
-}
+        CI = 'true'
+        PATH = "/usr/local/bin:${env.PATH}"
+    }
 
     stages {
         stage('Check Environment') {
@@ -49,6 +50,15 @@ pipeline {
                 artifacts: 'playwright-report/**,test-results/**,reports/**',
                 allowEmptyArchive: true
             )
+
+            publishHTML(target: [
+                reportName: 'Playwright HTML Report',
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
         }
 
         success {
