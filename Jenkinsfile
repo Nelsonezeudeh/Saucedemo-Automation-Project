@@ -6,8 +6,9 @@ pipeline {
     }
 
     environment {
-        CI = 'true'
-    }
+    CI = 'true'
+    PATH = "/usr/local/bin:${env.PATH}"
+}
 
     stages {
         stage('Check Environment') {
