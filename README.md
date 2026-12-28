@@ -72,3 +72,4 @@ The workflow in `.github/workflows/playwright.yml` runs on pushes and pull reque
 - Use Playwright auto-waiting and web-first assertions; avoid fixed sleeps.
 - Keep page interactions in page objects and expected outcomes in tests.
 - Keep `.env`, traces, screenshots, videos and reports out of source control.
+Testing Jenkins automatic webhook trigger.
