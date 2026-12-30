@@ -26,9 +26,11 @@ test.describe('Inventory', () => {
   });
 
   test('opens product details', async ({ inventoryPage, page }) => {
-    await inventoryPage.openProduct('Sauce Labs Backpack');
-    await expect(page.locator('[data-test="inventory-item-name"]')).toHaveText('Sauce Labs Backpack');
-  });
+  await inventoryPage.openProduct('Sauce Labs Backpack');
+
+  await expect(page.locator('.inventory_details_name'))
+    .toHaveText('Sauce Labs Backpack');
+});
 
   test('adds and removes a product', async ({ inventoryPage, header }) => {
     await inventoryPage.addProduct('sauce-labs-backpack');
